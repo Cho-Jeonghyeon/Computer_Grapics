@@ -73,7 +73,6 @@
   <PropertyGroup>
     <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\obj\</IntDir>
-    <DesktopOpenGLRoot>$(ProjectDir)..\external\vcpkg_installed\x64-windows</DesktopOpenGLRoot>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
     <ClCompile>
@@ -152,28 +151,6 @@
     </Manifest>
   </ItemDefinitionGroup>
 
-  <PropertyGroup Condition="'$(Platform)'=='x64' and Exists('$(DesktopOpenGLRoot)\include\GLFW\glfw3.h')">
-    <UseDesktopOpenGL>true</UseDesktopOpenGL>
-    <DesktopOpenGLLib>$(DesktopOpenGLRoot)\lib</DesktopOpenGLLib>
-    <DesktopOpenGLBin>$(DesktopOpenGLRoot)\bin</DesktopOpenGLBin>
-    <DesktopGLEWLibrary>glew32.lib</DesktopGLEWLibrary>
-    <DesktopGLEWDll>glew32.dll</DesktopGLEWDll>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(UseDesktopOpenGL)'=='true' and '$(Configuration)'=='Debug'">
-    <DesktopOpenGLLib>$(DesktopOpenGLRoot)\debug\lib</DesktopOpenGLLib>
-    <DesktopOpenGLBin>$(DesktopOpenGLRoot)\debug\bin</DesktopOpenGLBin>
-    <DesktopGLEWLibrary>glew32d.lib</DesktopGLEWLibrary>
-    <DesktopGLEWDll>glew32d.dll</DesktopGLEWDll>
-  </PropertyGroup>
-  <ItemDefinitionGroup Condition="'$(UseDesktopOpenGL)'=='true'">
-    <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\external\compat\include;$(DesktopOpenGLRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-    </ClCompile>
-    <Link>
-      <AdditionalLibraryDirectories>$(DesktopOpenGLLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>opengl32.lib;$(DesktopGLEWLibrary);glfw3dll.lib</AdditionalDependencies>
-    </Link>
-  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
   </ItemGroup>
@@ -184,7 +161,6 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="CopyShaders" AfterTargets="Build">
     <Copy SourceFiles="$(ProjectDir)vertex.glsl;$(ProjectDir)fragment.glsl" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
-    <Copy Condition="'$(UseDesktopOpenGL)'=='true'" SourceFiles="$(DesktopOpenGLBin)\$(DesktopGLEWDll);$(DesktopOpenGLBin)\glfw3.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

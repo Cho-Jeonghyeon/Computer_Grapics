@@ -3,6 +3,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="cube/cube.vcxproj" Id="90d87086-14d1-4e85-88af-af976c6b9a6a" />
   <Project Path="Lab_01/Lab_01.vcxproj" Id="b4153e27-659b-47b7-b9d5-f5c286dd78c7" />
   <Project Path="Lab_02/Lab_02.vcxproj" Id="9f8c3bb2-f666-468a-9304-4b0cf0eb3110" />
   <Project Path="Lab_03/Lab_03.vcxproj" Id="f1bb7bdc-109f-44d0-a95a-9793ec663fe8" />
@@ -31,4 +32,7 @@
   <Project Path="work_22/work_22.vcxproj" Id="0c240a46-2f8e-4e91-bdc0-4f100f743e76" />
   <Project Path="work_26/work_26.vcxproj" Id="d82d62e3-9371-462f-ad72-5f459abb4ca9" />
   <Project Path="work_27/work_27.vcxproj" Id="b4e5f286-12fe-4507-b19d-cedd8c45510c" />
+  <Project Path="work_29/work_29.vcxproj" Id="33c778b2-953a-49ae-bf54-41fa65a58216" />
+  <Project Path="work_30/work_30.vcxproj" Id="bb9d6548-5ce5-4c85-9ff5-a9adccb30e82" />
+  <Project Path="test/test.vcxproj" Id="391aa687-9c59-4ae9-a62c-f81c86babd03" />
 </Solution>

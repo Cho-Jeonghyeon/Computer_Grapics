@@ -99,7 +99,7 @@ bool InitShader()
                                              Fragment Shader┘
                                         */
     glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);     // 린크가 끝나면 완성된 프로그램 안에서 사용할 수 있게 됐기 때문에 개별 Shader 객체는 더 이상 필요 없다.
+    glDeleteShader(fragmentShader);     // 링크가 끝나면 완성된 프로그램 안에서 사용할 수 있게 됐기 때문에 개별 Shader 객체는 더 이상 필요 없다.
     GLint result;                       //링크 검사 
     glGetProgramiv(shaderProgramID, GL_LINK_STATUS, &result);
     if (!result) {
@@ -314,6 +314,7 @@ int main()
         if (shaderProgramID) glDeleteProgram(shaderProgramID);
         glfwDestroyWindow(window); glfwTerminate(); return -1;
     }
+
     InitBuffer();
     glfwSwapInterval(1);
     glfwSetKeyCallback(window, KeyCallback);
