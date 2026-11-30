@@ -2,8 +2,8 @@
 #include <Windows.h>
 #include <gl/glew.h>
 #include <gl/glfw3.h>
-#include <gl/glm/glm.hpp>
-#include <gl/glm/gtc/matrix_transform.hpp>
+#include <gl/glm/glm/glm.hpp>
+#include <gl/glm/glm/gtc/matrix_transform.hpp>
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -303,15 +303,14 @@ void DrawScene()
     }
 }
 
-void KeyCallback(GLFWwindow* window, int key, int, int action, int mods)
+void KeyCallback(GLFWwindow* window, int key, int, int action, int)
 {
     if (action != GLFW_PRESS) return;
-    int direction = (mods & GLFW_MOD_SHIFT) ? -1 : 1;
     switch (key) {
     case GLFW_KEY_C: drawCube = true; break;
     case GLFW_KEY_P: drawCube = false; break;
-    case GLFW_KEY_X: rotateX = direction; break;
-    case GLFW_KEY_Y: rotateY = direction; break;
+    case GLFW_KEY_X: rotateX = rotateX == 0 ? 1 : 0; break;
+    case GLFW_KEY_Y: rotateY = rotateY == 0 ? 1 : 0; break;
     case GLFW_KEY_S:
         drawCube = true;
         angleX = angleY = 0.0f;
@@ -356,8 +355,8 @@ int main()
     glEnable(GL_DEPTH_TEST);
     glfwSwapInterval(1);
     glfwSetKeyCallback(window, KeyCallback);
-    cout << "C / P: cube/pyramid | X / Shift+X: X-axis rotation +/-\n"
-            "Y / Shift+Y: Y-axis rotation +/- | S: reset | Q / Esc: exit\n";
+    cout << "C / P: cube/pyramid | x / X: toggle X-axis rotation\n"
+            "y / Y: toggle Y-axis rotation | S: reset | Q / Esc: exit\n";
 
     //--- 창 크기가 바뀌면 뷰포트와 투영에 사용할 크기를 갱신한다.
     glfwSetFramebufferSizeCallback(window, [](GLFWwindow*, int width, int height) {
