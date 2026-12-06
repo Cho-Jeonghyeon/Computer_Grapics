@@ -34,5 +34,6 @@
   <Project Path="work_27/work_27.vcxproj" Id="b4e5f286-12fe-4507-b19d-cedd8c45510c" />
   <Project Path="work_29/work_29.vcxproj" Id="33c778b2-953a-49ae-bf54-41fa65a58216" />
   <Project Path="work_30/work_30.vcxproj" Id="bb9d6548-5ce5-4c85-9ff5-a9adccb30e82" />
+  <Project Path="work_31/work_31.vcxproj" Id="6510298d-562f-4a16-b716-0cacbec4513f" />
   <Project Path="test/test.vcxproj" Id="391aa687-9c59-4ae9-a62c-f81c86babd03" />
 </Solution>
